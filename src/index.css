@@ -1,0 +1,9 @@
+:root { --bg: #ffffff; --fg: #1a1a1a; --card: #f2f4f8; --link: #1f6feb; }
+:root[data-theme='dark'] { --bg: #14161a; --fg: #e8eaed; --card: #23262d; --link: #7aa7ff; }
+
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+nav { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.5rem; background: var(--card); }
+nav a { color: var(--link); text-decoration: none; }
+nav a.active { font-weight: 700; text-decoration: underline; }
+main { padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+.card { background: var(--card); padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem; }
