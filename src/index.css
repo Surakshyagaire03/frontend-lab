@@ -1,9 +1,37 @@
-:root { --bg: #ffffff; --fg: #1a1a1a; --card: #f2f4f8; --link: #1f6feb; }
-:root[data-theme='dark'] { --bg: #14161a; --fg: #e8eaed; --card: #23262d; --link: #7aa7ff; }
+@import "tailwindcss";
 
-body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--fg); }
-nav { display: flex; gap: 1rem; align-items: center; padding: 1rem 1.5rem; background: var(--card); }
-nav a { color: var(--link); text-decoration: none; }
-nav a.active { font-weight: 700; text-decoration: underline; }
-main { padding: 1.5rem; max-width: 800px; margin: 0 auto; }
-.card { background: var(--card); padding: 1rem; border-radius: 8px; margin-bottom: 0.75rem; }
+/* 1. Raw tokens, switched by the data-theme attribute set in ThemeContext */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #0ea5e9;
+  --primary-contrast: #ffffff;
+  --border: #e2e8f0;
+  --radius: 0.75rem;
+}
+[data-theme="dark"] {
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-contrast: #06202e;
+  --border: #243049;
+}
+
+/* 2. Expose tokens as Tailwind utilities: bg-surface, text-muted, rounded-card ... */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-line: var(--border);
+  --radius-card: var(--radius);
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body { @apply bg-bg text-fg font-sans antialiased; }

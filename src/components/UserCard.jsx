@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
+import { Card } from './ui/Card.jsx';
 
 export default function UserCard({ user }) {
   return (
-    <div className="card">
-      <h3><Link to={`/users/${user.id}`}>{user.name}</Link></h3>
-      <p>{user.email} · {user.city}</p>
-    </div>
+    <Card>
+      <h3 className="text-lg font-semibold">
+        <Link to={`/users/${user.id}`} className="text-primary hover:underline">{user.name}</Link>
+      </h3>
+      <p className="text-muted">{user.email} · {user.city}</p>
+    </Card>
   );
 }

@@ -11,7 +11,6 @@ export default function Users() {
     console.log('effect: add resize listener');
     const onResize = () => setWidth(window.innerWidth);
     window.addEventListener('resize', onResize);
-    // Cleanup: runs when the component unmounts (and before the effect re-runs).
     return () => {
       console.log('cleanup: remove resize listener');
       window.removeEventListener('resize', onResize);
@@ -24,17 +23,23 @@ export default function Users() {
   );
 
   return (
-    <>
-      <h1>Users</h1>
-      <p>Viewport width: {width}px</p>
+    <div className="space-y-4">
+      <h1 className="text-3xl font-bold">Users</h1>
+      <p className="text-muted">Viewport width: {width}px</p>
       <input
         type="search"
         placeholder="Search users..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
+        className="w-full max-w-sm rounded-card border border-line bg-surface px-3 py-2 focus-visible:outline-2 focus-visible:outline-primary"
       />
-      {visible.length === 0 && <p>No users match "{search}".</p>}
-      {visible.map((u) => <UserCard key={u.id} user={u} />)}
-    </>
+      {visible.length === 0 && <p className="text-muted">No users match "{search}".</p>}
+      {/* Grid: 1 column on mobile, 2 from sm:, 3 from lg: */}
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((u) => (
+          <li key={u.id}><UserCard user={u} /></li>
+        ))}
+      </ul>
+    </div>
   );
 }
