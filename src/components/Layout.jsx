@@ -15,7 +15,7 @@ export default function Layout() {
         <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4">
           <span className="mr-auto text-lg font-semibold">frontend-lab</span>
           <NavLink to="/" className={linkClass}>Home</NavLink>
-          <NavLink to="/users" className={linkClass}>Users</NavLink>
+          <NavLink to="/users" className={linkClass} onMouseEnter={() => import("../pages/Users.jsx")}>Users</NavLink>
           <NavLink to="/profile" className={linkClass}>Profile</NavLink>
           {user ? (
             <Button variant="ghost" onClick={logout}>Logout ({user.name})</Button>
