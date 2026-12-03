@@ -1,3 +1,4 @@
+import UsersSkeleton from '../components/UsersSkeleton.jsx';
 import UserCard from '../components/UserCard.jsx';
 import AddUserForm from '../components/AddUserForm.jsx';
 import { Button } from '../components/ui/Button.jsx';
@@ -13,7 +14,7 @@ export default function Users() {
   const search = useUiStore((s) => s.search);
   const setSearch = useUiStore((s) => s.setSearch);
 
-  if (isPending) return <p role="status" className="text-muted">Loading users…</p>;
+  if (isPending) return <UsersSkeleton />;
   if (isError) {
     return (
       <div role="alert" className="space-y-2">

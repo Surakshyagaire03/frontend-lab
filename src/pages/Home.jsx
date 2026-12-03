@@ -9,10 +9,12 @@ const features = [
   { title: 'Tokens', text: 'One set of CSS variables drives light and dark mode.' },
 ];
 
+const HERO = 'https://images.unsplash.com/photo-1498050108023-c5249f4df085';
+const heroUrl = (w) => `${HERO}?auto=format&fit=crop&w=${w}&q=75&fm=webp`;
+
 export default function Home() {
   const [About, setAbout] = useState(null);
 
-  // Dynamic import(): the bundler turns this into its own chunk, fetched on click.
   async function showAbout() {
     const mod = await import('../components/AboutPanel.jsx');
     setAbout(() => mod.default);
@@ -35,6 +37,18 @@ export default function Home() {
           React + Tailwind
         </div>
       </section>
+
+      {/* Hero (above the fold): right size, WebP, explicit dimensions, high priority */}
+      <img
+        src={heroUrl(800)}
+        srcSet={`${heroUrl(480)} 480w, ${heroUrl(800)} 800w, ${heroUrl(1200)} 1200w`}
+        sizes="(min-width: 64rem) 1024px, 100vw"
+        width="1200"
+        height="800"
+        fetchPriority="high"
+        alt="Developer workspace with laptop"
+        className="h-auto w-full rounded-card"
+      />
 
       {About && <About />}
 

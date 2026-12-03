@@ -10,6 +10,9 @@ export default defineConfig({
     tailwindcss(),
     visualizer({ filename: 'dist/stats.html', gzipSize: true, open: false }),
   ],
+  preview: {
+    headers: { 'Cache-Control': 'no-cache' }, // default: HTML revalidates
+  },
   build: {
     sourcemap: true,
     chunkSizeWarningLimit: 250, // kB; warn above this
@@ -17,7 +20,6 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            // Libraries change rarely, so separate files stay cached longer.
             { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'router', test: /node_modules[\\/](react-router|react-router-dom)[\\/]/ },
             { name: 'query', test: /node_modules[\\/]@tanstack[\\/]/ },
